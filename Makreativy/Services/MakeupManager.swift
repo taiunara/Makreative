@@ -18,6 +18,12 @@ struct MakeupManager {
         "Manequim06",
         "Manequim07"
     ]
+    
+    let facesOptions = [
+        "Face01",
+        "Face02",
+       
+    ]
 
     let eyeOptions = [
         "Eye01",
@@ -25,7 +31,10 @@ struct MakeupManager {
         "Eye03",
         "Eye04",
         "Eye05",
-        "Eye06"
+        "Eye06",
+        "Eye07",
+      
+        
     ]
 
     let blushOptions = [
@@ -35,7 +44,9 @@ struct MakeupManager {
         "Blush04",
         "Blush05",
         "Blush06",
-        "Blush07"
+        "Blush07",
+        "Blush08",
+     
     ]
 
     let lipOptions = [
@@ -46,6 +57,9 @@ struct MakeupManager {
         "Lip05",
         "Lip06",
         "Lip07",
+        "Lip08",
+        "Lip09",
+        "Lip10",
     ]
 
     func randomEye() -> String {
@@ -58,5 +72,9 @@ struct MakeupManager {
 
     func randomLip() -> String {
         return lipOptions.randomElement() ?? ""
+    }
+    
+    func randomFace() -> String {
+        return facesOptions.randomElement() ?? ""
     }
 }

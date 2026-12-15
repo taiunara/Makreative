@@ -20,7 +20,6 @@ struct HomeView: View {
     @State private var canSave = false
     @State private var savedCombinations: [MakeupCombination] = []
     @State private var showSavedFeedback = false
-    @State private var isMusicMuted = false
 
     private let savedKey = "savedCombinations"
 
@@ -107,11 +106,10 @@ struct HomeView: View {
             .toolbar {
                 if selectedTab == 0 {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button {
-                            isMusicMuted.toggle()
-                            AudioManager.shared.setMusicMuted(isMusicMuted)
+                        NavigationLink {
+                            DrawView(savedCombinations: $savedCombinations)
                         } label: {
-                            Image(systemName: isMusicMuted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                            Image(systemName: "pencil.and.scribble")
                                 .font(.system(size: 16, weight: .semibold))
                                 .foregroundStyle(.white)
                                 .frame(width: 40, height: 40)
@@ -180,17 +178,9 @@ struct HomeView: View {
             .toolbarBackground(.hidden, for: .navigationBar)
             .onAppear {
                 loadCombinations()
-                AudioManager.shared.playBackground()
             }
             .onChange(of: savedCombinations) { _, _ in
                 saveCombinations()
-            }
-            .onChange(of: selectedTab) { _, newValue in
-                if newValue == 0 {
-                    AudioManager.shared.playBackground()
-                } else {
-                    AudioManager.shared.stopBackground()
-                }
             }
         }
     }

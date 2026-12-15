@@ -7,6 +7,7 @@
 
 
 import SwiftUI
+import UIKit
 
 struct ColecoesView: View {
     @Binding var combinations: [MakeupCombination]
@@ -81,14 +82,21 @@ struct ColecoesView: View {
                                             }
                                         })
                                     } label: {
-                                        Manequim(skin: item.skin, eye: item.eye, blush: item.blush, lip: item.lip)
-                                            .padding(8)
-                                            .background {
-                                                Image("bg")
-                                                    .resizable()
-                                                    .scaledToFill()
+                                        Group {
+                                            if let name = item.drawingImageName,
+                                               let uiImage = UIImage(contentsOfFile: documentsPath(for: name).path) {
+                                                SavedDrawingManequim(drawingImage: uiImage)
+                                            } else {
+                                                Manequim(skin: item.skin, eye: item.eye, blush: item.blush, lip: item.lip)
                                             }
-                                            .clipShape(RoundedRectangle(cornerRadius: 25))
+                                        }
+                                        .padding(8)
+                                        .background {
+                                            Image("bg")
+                                                .resizable()
+                                                .scaledToFill()
+                                        }
+                                        .clipShape(RoundedRectangle(cornerRadius: 25))
                                     }
                                     .buttonStyle(.plain)
                                     .contextMenu {
@@ -108,6 +116,7 @@ struct ColecoesView: View {
                                             Label("Excluir", systemImage: "trash")
                                         }
                                     }
+                                    .tint(.primary)
                                 }
                             }
                         }
@@ -130,6 +139,12 @@ struct ColecoesView: View {
         } message: {
             Text("Essa ação não pode ser desfeita.")
         }
+        .tint(.primary)
+    }
+
+    private func documentsPath(for fileName: String) -> URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent(fileName)
     }
 }
 

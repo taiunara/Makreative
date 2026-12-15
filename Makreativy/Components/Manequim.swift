@@ -28,7 +28,7 @@ struct Manequim: View {
     let skin: String
     let eye: String?
     let blush: String?
-    let lip: String?
+    let lip: String?    
 
     var body: some View {
         Image(skin)
@@ -83,5 +83,5 @@ struct Manequim: View {
 }
 
 #Preview {
-    Manequim(skin: "Manequim01", eye: "Eye06", blush: "Blush04", lip: "Lip04")
+    Manequim(skin: "Manequim03", eye: "Eye08", blush: "Blush08  ", lip: "Lip08")
 }

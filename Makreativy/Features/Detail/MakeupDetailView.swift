@@ -7,6 +7,7 @@
 
 
 import SwiftUI
+import UIKit
 
 struct MakeupDetailView: View {
     @Binding var combination: MakeupCombination
@@ -17,13 +18,19 @@ struct MakeupDetailView: View {
 
     var body: some View {
         ZStack {
-                GradientBackgroundTest()
+            GradientBackgroundTest()
+
+            if let name = combination.drawingImageName,
+               let uiImage = UIImage(contentsOfFile: documentsPath(for: name).path) {
+                SavedDrawingManequim(drawingImage: uiImage)
+            } else {
                 Manequim(
-                skin: combination.skin,
-                eye: combination.eye,
-                blush: combination.blush,
-                lip: combination.lip
-            )
+                    skin: combination.skin,
+                    eye: combination.eye,
+                    blush: combination.blush,
+                    lip: combination.lip
+                )
+            }
         }
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -61,5 +68,10 @@ struct MakeupDetailView: View {
         } message: {
             Text("Essa ação não pode ser desfeita.")
         }
+    }
+
+    private func documentsPath(for fileName: String) -> URL {
+        FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent(fileName)
     }
 }

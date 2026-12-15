@@ -3,17 +3,11 @@ import AVFoundation
 final class AudioManager {
     static let shared = AudioManager()
 
-    private var backgroundPlayer: AVAudioPlayer?
     private var dicePlayer: AVAudioPlayer?
     private var savePlayer: AVAudioPlayer?
-    private var isMusicMuted = false
 
     private init() {
         configureSession()
-        backgroundPlayer = makePlayer(name: "trilhasonora", ext: "mp3")
-        backgroundPlayer?.numberOfLoops = -1
-        backgroundPlayer?.volume = 0.25
-
         dicePlayer = makePlayer(name: "glitter", ext: "mp3")
         dicePlayer?.volume = 1.0
 
@@ -42,35 +36,6 @@ final class AudioManager {
             print("Erro ao carregar áudio \(name): \(error)")
             return nil
         }
-    }
-
-    func playBackground() {
-        guard !isMusicMuted, let backgroundPlayer else { return }
-        if !backgroundPlayer.isPlaying {
-            backgroundPlayer.play()
-        }
-    }
-
-    func stopBackground() {
-        backgroundPlayer?.stop()
-        backgroundPlayer?.currentTime = 0
-    }
-
-    func pauseBackground() {
-        backgroundPlayer?.pause()
-    }
-
-    func setMusicMuted(_ muted: Bool) {
-        isMusicMuted = muted
-        if muted {
-            backgroundPlayer?.pause()
-        } else {
-            playBackground()
-        }
-    }
-
-    func musicMuted() -> Bool {
-        isMusicMuted
     }
 
     func playDice() {
